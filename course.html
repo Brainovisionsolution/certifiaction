@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Redirecting to Course</title>
+    <meta name="robots" content="noindex">
+    <script>
+      const slug = new URLSearchParams(window.location.search).get("course");
+      window.location.replace(slug ? `/course/${encodeURIComponent(slug)}` : "/");
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to the course roadmap. <a id="fallbackLink" href="/">Continue</a></p>
+    <script>
+      const fallbackSlug = new URLSearchParams(window.location.search).get("course");
+      document.getElementById("fallbackLink").href = fallbackSlug ? `/course/${encodeURIComponent(fallbackSlug)}` : "/";
+    </script>
+  </body>
+</html>
